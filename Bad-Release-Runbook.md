@@ -67,4 +67,6 @@ grep VERSION version.properties   # the version the next build uses
 
 ## Known case
 
-`v1.9.1` is a tag with no release. A comment-only pull request cut it; the release was deleted, and the tag could not be. Leave it as it is.
+`v1.9.1` is a tag with no release. A comment-only pull request cut it on 9 Dec 2026. The release was deleted, the version bump was reverted, and the tag could not be. Leave the tag as it is.
+
+The number is used up. The next release must be `1.9.2` or higher. `version.properties` is back at `1.9.0`, so a patch bump makes `v1.9.1` again, the tag push fails, and the run stops before it publishes anything. See [Version history](Version-History) for the list of tags in this state.

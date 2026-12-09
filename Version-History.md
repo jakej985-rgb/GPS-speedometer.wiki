@@ -28,4 +28,14 @@ Each line is a published release. Newest first.
 
 The date is the publish time of the release.
 
-A tag with no release is not in this list. To handle one, see [Bad release runbook](Bad-Release-Runbook). To install a release, see [Install](Install).
+## Tags with no release
+
+A tag can exist without a release. These tags are not in the table above, because the table lists only releases that users can download.
+
+| Tag | Why it has no release |
+| --- | --- |
+| `v1.9.1` | A comment-only pull request cut a release on 9 Dec 2026. The release page was deleted, and the tag cannot be deleted or moved. Leave the tag as it is. |
+
+The number `v1.9.1` is used up. Never reuse it. The next release must be `v1.9.2` or higher, so `version.properties` must not stay at `1.9.0`: a patch bump from there makes `v1.9.1` again, the tag step fails, and the run stops. See [Bad release runbook](Bad-Release-Runbook).
+
+To install a release, see [Install](Install).

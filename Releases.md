@@ -7,6 +7,8 @@ Each release on the [Releases page](https://github.com/jakej985-rgb/GPS-speedome
 
 To install the app, take the `-release.apk` file and follow [Install](Install).
 
+A tag can exist without a release. [Version history](Version-History) lists the releases, and the tags that have none.
+
 ## When a push to `main` cuts a release
 
 - A push that changes a file under `app/src/**` starts a version bump and a release.
