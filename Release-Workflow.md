@@ -7,15 +7,30 @@ The workflows expect the Android project at the repository root, with the app mo
 `Auto Version Bump & Release` does not release on every push. It releases in these cases only:
 
 - **App code changed.** The `push` trigger has a `paths` filter for `app/src/**`, so the workflow starts only when a file under `app/src` changed.
-- **A manual run.** `workflow_dispatch` always releases, because a person asked for it.
+- **A manual run.** `workflow_dispatch` always releases, and asks for the bump level: `patch`, `minor` or `major`.
 
 Dependency and build-file changes (`app/build.gradle.kts`, the root `build.gradle.kts`, `gradle.properties`, the Gradle wrapper) do not cut a release. Merge them, then start the workflow by hand with `workflow_dispatch`.
 
 GitHub does not allow `paths` and `paths-ignore` on the same event, so there is no ignore list. The `paths` filter covers those cases.
 
+## Bump level on a push
+
+- `major` when the commit message contains `breaking change` or `BREAKING:`.
+- `minor` when the message starts with `feat:` or `feat(scope):`.
+- `patch` in every other case.
+
 ## Why the commit message cannot decide this
 
-The gatekeeper skips messages that start with `chore(deps)` or `chore(ci)`, which keeps Dependabot and tooling commits from releasing. That filter cannot cover merges: GitHub writes `Merge pull request #42 from ...` as the message of a merge commit, and that text never matches those prefixes. A comment-only pull request therefore released v1.9.1. The `paths` filter replaces guessing from the message.
+The gatekeeper skips a push when the commit message contains `[skip ci]`, `chore(release):` or `/dependabot/`, or starts with `chore(deps)` or `chore(ci)`. That keeps Dependabot and tooling commits from releasing. The filter cannot cover merges: GitHub writes `Merge pull request #42 from ...` as the message of a merge commit, and that text never matches those prefixes. A comment-only pull request therefore released v1.9.1. The `paths` filter replaces guessing from the message.
+
+## Order of a release
+
+1. The gatekeeper runs the CI workflow: unit tests, lint, and both APK builds.
+2. The workflow bumps `version.properties` in the working tree only.
+3. It builds the signed release APK and the debug APK.
+4. It creates a draft release with both APKs.
+5. It commits the bump, tags the commit and pushes both.
+6. It publishes the release last. If the push fails, it deletes the draft.
 
 ## Branch deletion after a merge
 

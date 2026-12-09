@@ -5,7 +5,7 @@ The app asks for these permissions:
 | Permission | Why |
 | --- | --- |
 | `ACCESS_FINE_LOCATION` | Reads your speed and position from GPS. |
-| `ACCESS_COARSE_LOCATION` | Lets the app start before you grant the precise location. |
+| `ACCESS_COARSE_LOCATION` | Gives an approximate position when precise location is not granted. |
 | `FOREGROUND_SERVICE` | Keeps trip tracking alive while the app is in the background. |
 | `FOREGROUND_SERVICE_LOCATION` | Declares that the foreground service uses location. |
 | `POST_NOTIFICATIONS` | Shows the tracking notification on Android 13 and later. |

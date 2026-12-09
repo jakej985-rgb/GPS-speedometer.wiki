@@ -1,23 +1,39 @@
 # Settings
 
-These are the options and their default values.
+The app groups the options in four cards.
+
+## Display & Units
 
 | Option | Default | What it does |
 | --- | --- | --- |
-| Units | mph | Shows speed in mph or km/h. |
-| Speed alert limit | 80 | Speed that triggers the alert. |
-| Keep screen on | on | Stops the screen from sleeping while the app is open. |
-| Background tracking | on | Keeps recording with the screen off. |
-| Offline mode | off | Uses only the saved speed limits and makes no network calls. |
-| Dark mode | system | Follows the phone, or forces light or dark. |
-| Orientation lock | unlocked | Lets the screen rotate, or locks it to portrait or landscape. |
-| Accuracy threshold | 25 m | Drops GPS samples with a worse accuracy. |
-| Minimum segment | 3 m | Shortest distance used for a speed sample. |
-| Smoothing (EMA alpha) | 0.25 | Higher values follow the raw speed more closely. |
-| History window | 600 samples | Number of samples kept for the speed graph. |
-| Maximum plausible speed | 200 mph | Drops samples above this value. |
-| Sample interval | 1000 ms | How often the app reads the GPS. |
-| Minimum time delta | 0.3 s | Shortest gap between two samples. |
-| Maximum time delta | 10 s | Longest gap before the app starts a new segment. |
+| Use MPH (Imperial) | on | Shows speed in mph and distance in miles, or km/h and kilometres. |
+| Keep Screen Awake | on | Stops the screen from sleeping while the speedometer or the map is open. |
+| Speed Alert Limit | 80 | Turns the speed red above this value. Range 10 to 200. |
+| Theme / Dark Mode | System | Follows the phone, or forces Light or Dark. |
+| Screen Orientation | Auto-rotate | Auto-rotate, Landscape or Portrait. |
 
-**Reset to defaults** clears every option and puts the values above back.
+## Tracking & Updates
+
+| Option | Default | What it does |
+| --- | --- | --- |
+| Background Tracking | on | Records trips while the app is minimised or the screen is locked. |
+| GPS Update Frequency | 1000 ms | Time between GPS polls. Range 500 ms to 5000 ms. |
+| Offline Mode (Zero Network) | off | Blocks every outgoing request and uses only local data and cached map tiles. |
+
+## Tuning Presets
+
+**Balanced**, **High Precision** and **Battery Saver** set the advanced values below in one tap.
+
+## Advanced GPS Tuning
+
+| Option | Default | What it does |
+| --- | --- | --- |
+| Accuracy Threshold | 25 m | Drops GPS samples with a worse estimated accuracy. Range 5 to 100 m. |
+| Min Segment Distance | 3 m | Shortest move that adds distance to the trip. Range 1 to 50 m. |
+| EMA Smoothing Factor (Alpha) | 0.25 | Higher follows the raw speed more closely; lower gives a smoother needle. Range 0.05 to 1.0. |
+| History Window Size | 600 samples | Samples kept in memory for the statistics. Range 60 to 3600. |
+| Min Delta Time | 0.3 s | Shortest gap between two updates. Range 0.1 to 2 s. |
+| Max Delta Time | 10 s | Longest gap before the app resets the instantaneous speed. Range 2 to 20 s. |
+| Max Plausible Speed | 200 mph | Drops speed spikes above this value. Range 50 to 350 mph. |
+
+**Reset to Defaults** asks for confirmation, then puts every value above back.
