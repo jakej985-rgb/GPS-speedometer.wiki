@@ -6,10 +6,10 @@ The workflows expect the Android project at the repository root, with the app mo
 
 `Auto Version Bump & Release` does not release on every push. It releases in these cases only:
 
-- **App code changed.** The `push` trigger has a `paths` filter for `app/src/**`, so the workflow starts only when a file under `app/src` changed.
+- **App code or a build file changed.** The `push` trigger has a `paths` filter: `app/src/**`, `app/build.gradle.kts`, the root `build.gradle.kts`, `settings.gradle.kts`, `gradle.properties`, and `gradle/wrapper/gradle-wrapper.properties`. A dependency, SDK, Gradle or manifest change alters what a user gets, so the workflow starts for each of these too.
 - **A manual run.** `workflow_dispatch` always releases, and asks for the bump level: `patch`, `minor` or `major`.
 
-Dependency and build-file changes (`app/build.gradle.kts`, the root `build.gradle.kts`, `gradle.properties`, the Gradle wrapper) do not cut a release. Merge them, then start the workflow by hand with `workflow_dispatch`.
+A change to a docs file, a workflow file or `.github/` cuts no release, because none of those paths is in the filter. The release notes step tests the same paths, so a build-file change with no clear title stops an automatic run just like an app change.
 
 GitHub does not allow `paths` and `paths-ignore` on the same event, so there is no ignore list. The `paths` filter covers those cases.
 
@@ -66,7 +66,7 @@ The workflow builds the notes of a release from the commit titles. One step, bef
 - With no earlier tag it lists the last 20 commits.
 - If app code changed and every title in the range is internal, the notes would hide the change. An automatic run stops before the draft release and the tag, prints the titles it saw, and asks for one more commit with a clear title. A hand run does not stop: it lists every title, so the change can still go out. With no app change and no line left, the notes say `- No user-visible changes in this release.`
 
-The notes start with the version, the version code and the short commit hash, then a **Changes** list, and end with a line that links [Install](Install). Write a clear commit title, because a user reads it: `feat(map): ...` reads better than a bare `Update map`.
+The notes start with the version, the version code and the short commit hash, then a **Changes** list. They end with two lines: the [Install](Install) link, and a link that opens a [bug report](https://github.com/jakej985-rgb/GPS-speedometer/issues/new?template=bug_report.yml). Write a clear commit title, because a user reads it: `feat(map): ...` reads better than a bare `Update map`.
 
 ## Branch deletion after a merge
 

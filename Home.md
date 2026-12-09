@@ -18,4 +18,10 @@ Android app that shows your speed and the local speed limit from GPS data.
 - [Release workflow](Release-Workflow): when a push cuts a release, and the workflow settings.
 - [Development](Development): code layout, tests and CI.
 
+## Report a problem
+
+- **Bug in the app.** Open a [bug report](https://github.com/jakej985-rgb/GPS-speedometer/issues/new?template=bug_report.yml). It asks for the app version, your phone and the diagnostics log.
+- **Security problem.** Open [Report a vulnerability](https://github.com/jakej985-rgb/GPS-speedometer/security/advisories/new) for a private report. Do not open a public issue. See [SECURITY.md](https://github.com/jakej985-rgb/GPS-speedometer/blob/main/SECURITY.md) for what to send.
+- **Wrong or missing speed limit.** The limit comes from OpenStreetMap, so report it there. See [Speed limit data](Speed-Limit-Data).
+
 Source code and issues: [GPS-speedometer](https://github.com/jakej985-rgb/GPS-speedometer).
