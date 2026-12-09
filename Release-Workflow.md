@@ -9,7 +9,7 @@ The workflows expect the Android project at the repository root, with the app mo
 - **App code or a build file changed.** The `push` trigger has a `paths` filter: `app/src/**`, `app/build.gradle.kts`, the root `build.gradle.kts`, `settings.gradle.kts`, `gradle.properties`, and `gradle/wrapper/gradle-wrapper.properties`. A dependency, SDK, Gradle or manifest change alters what a user gets, so the workflow starts for each of these too.
 - **A manual run.** `workflow_dispatch` always releases, and asks for the bump level: `patch`, `minor` or `major`.
 
-A change to a docs file, a workflow file or `.github/` cuts no release, because none of those paths is in the filter. The release notes step tests the same paths, so a build-file change with no clear title stops an automatic run just like an app change.
+A change to a docs file, a workflow file or `.github/` cuts no release, because none of those paths is in the filter. The release notes step tests the same paths, so a build-file change with no clear title stops an automatic run just like an app change. The **Lint Workflow Files** job compares the two lists on every pull request and fails when they differ, so they cannot drift.
 
 GitHub does not allow `paths` and `paths-ignore` on the same event, so there is no ignore list. The `paths` filter covers those cases.
 
