@@ -11,4 +11,5 @@
 - [Releases](Releases)
 - [Release workflow](Release-Workflow)
 - [Branches and pull requests](Branches)
+- [Bad release runbook](Bad-Release-Runbook)
 - [Development](Development)

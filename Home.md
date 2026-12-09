@@ -12,6 +12,7 @@ Android app that shows your speed and the local speed limit from GPS data.
 - [Build it yourself](Build): required tools, Gradle commands, where the APK lands.
 - [Releases](Releases): the APKs on the Releases page, and when a release is cut.
 - [Branches and pull requests](Branches): the `main` rule and when GitHub deletes a branch.
+- [Bad release runbook](Bad-Release-Runbook): what to do when a release has the wrong version or a broken build.
 - [Release workflow](Release-Workflow): when a push cuts a release, and the workflow settings.
 - [Development](Development): code layout, tests and CI.
 
