@@ -37,8 +37,11 @@ The gatekeeper skips a push when the commit message contains `[skip ci]`, `chore
 4. It writes the release notes from the commit titles, then creates a draft release with both APKs.
 5. It commits the bump, tags the commit and pushes both.
 6. It publishes the release last. If the push fails, it deletes the draft.
+7. It adds the row for the new version to the [Version history](Version-History) page, with the version and the date, then pushes the wiki.
 
-Then add a row for the new version to the [Version history](Version-History) page, with the version and the date. Nothing adds that row for you, so do it by hand after each release. If you miss one, add the row later: you do not delete or move the tag to fix it.
+Step 7 runs after the publish step, so the page never links a draft. It clones the wiki, puts the row first, moves the `(latest)` mark to it, and commits. A run for a version that is already on the page changes nothing.
+
+A token that cannot reach the wiki stops step 7. The release is published by then, so only the row needs a hand fix: add it, and do not delete or move the tag.
 
 ## Signature check
 
