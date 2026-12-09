@@ -4,6 +4,7 @@ Android app that shows your speed and the local speed limit from GPS data.
 
 ## Pages
 
+- [Install](Install): where to get the app, which file to take, and the first-run steps.
 - [Features](Features): speedometer, speed limit, map, trips and alerts.
 - [Settings](Settings): every option and its default value.
 - [Speed limit data](Speed-Limit-Data): where the limit comes from and how it is cached.

@@ -1,6 +1,7 @@
 **GPS Speedometer**
 
 - [Home](Home)
+- [Install](Install)
 - [Features](Features)
 - [Settings](Settings)
 - [Speed limit data](Speed-Limit-Data)
