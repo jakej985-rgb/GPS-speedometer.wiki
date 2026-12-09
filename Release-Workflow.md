@@ -15,9 +15,15 @@ GitHub does not allow `paths` and `paths-ignore` on the same event, so there is 
 
 ## Bump level on a push
 
-- `major` when the commit message contains `breaking change` or `BREAKING:`.
-- `minor` when the message starts with `feat:` or `feat(scope):`.
+The workflow reads every commit from the previous tag to the pushed commit, not only the commit on top. It leaves out merge commits, then looks at the subjects and the bodies:
+
+- `major` when any commit says `breaking change` or `breaking:`.
+- `minor` when any commit subject starts with `feat:` or `feat(scope):`.
 - `patch` in every other case.
+
+A `feat:` inside a pull request therefore gives a minor bump. Read from the commit on top alone, the message `Merge pull request #N ...` always gave a patch bump.
+
+With no earlier tag, the workflow reads the last 20 commits. A manual run takes the level you pick and never reads the commits.
 
 ## Why the commit message cannot decide this
 
