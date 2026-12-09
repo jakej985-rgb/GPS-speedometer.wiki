@@ -61,10 +61,11 @@ The workflow builds the notes of a release from the commit titles. One step, bef
 - It takes the previous tag with `git describe --tags --abbrev=0 --match 'v[0-9]*'`.
 - It lists the commit titles from that tag to the pushed commit, newest first, up to 50.
 - It leaves out merge commits, because `Merge pull request #N ...` says nothing about the change. The commits that the pull request brought in are listed instead.
-- It leaves out `chore(release):` bump commits.
-- With no earlier tag it lists the last 20 commits. With no changes at all it writes one line that says so.
+- It keeps only titles that start with `feat`, `fix`, `perf` or `revert`. Those four types change what a user gets. A scope such as `fix(map):` is fine.
+- It drops the internal types: `ci`, `chore`, `docs`, `build`, `test`, `style` and `refactor`. Dependency bumps stay out too. So does internal work that uses a user-visible type, such as `fix(ci): ...`.
+- With no earlier tag it lists the last 20 commits. With no user-visible change it writes one line that says so.
 
-The notes start with the version, the version code and the short commit hash, then a **Changes** list. Write a clear commit title: each one becomes a line that users read in the release.
+The notes start with the version, the version code and the short commit hash, then a **Changes** list, and end with a line that links [Install](Install). Write a clear commit title: a title that starts with `feat`, `fix`, `perf` or `revert` becomes a line that users read in the release. Other types never show.
 
 ## Branch deletion after a merge
 
