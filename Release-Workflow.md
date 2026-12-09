@@ -64,7 +64,7 @@ The workflow builds the notes of a release from the commit titles. One step, bef
 - It keeps a title with or without a type prefix. `fix(map): keep the marker on the road` and `Stop the marker drift` both show, so a real change never drops out of the notes just because its title has no prefix.
 - It drops the internal types: `ci`, `chore`, `docs`, `build`, `test`, `style` and `refactor`. Dependency bumps stay out too. So does internal work that wears another type, such as `feat(ci): ...`.
 - With no earlier tag it lists the last 20 commits.
-- If app code changed and every title in the range is internal, the notes would hide the change. The step then stops the run before the draft release and the tag, prints the titles it saw, and asks for one more commit with a clear title. With no app change and no line left, it writes `- No user-visible changes in this release.`
+- If app code changed and every title in the range is internal, the notes would hide the change. An automatic run stops before the draft release and the tag, prints the titles it saw, and asks for one more commit with a clear title. A hand run does not stop: it lists every title, so the change can still go out. With no app change and no line left, the notes say `- No user-visible changes in this release.`
 
 The notes start with the version, the version code and the short commit hash, then a **Changes** list, and end with a line that links [Install](Install). Write a clear commit title, because a user reads it: `feat(map): ...` reads better than a bare `Update map`.
 
