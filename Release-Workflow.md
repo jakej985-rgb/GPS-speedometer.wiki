@@ -38,7 +38,7 @@ The gatekeeper skips a push when the commit message contains `[skip ci]`, `chore
 5. It commits the bump, tags the commit and pushes both.
 6. It publishes the release last. If the push fails, it deletes the draft.
 
-Then add a row for the new version to the [Version history](Version-History) page, with the version and the date. Nothing adds that row for you, so the list goes stale without it.
+Then add a row for the new version to the [Version history](Version-History) page, with the version and the date. Nothing adds that row for you, so do it by hand after each release. If you miss one, add the row later: you do not delete or move the tag to fix it.
 
 ## Signature check
 
