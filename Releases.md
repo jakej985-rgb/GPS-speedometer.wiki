@@ -5,6 +5,8 @@ Each release on the [Releases page](https://github.com/jakej985-rgb/GPS-speedome
 - `GPS-Speedometer-v<version>-release.apk`: signed release build.
 - `GPS-Speedometer-v<version>.dev-debug.apk`: debug build. The `.dev` suffix marks it as a development build.
 
+To install the app, take the `-release.apk` file and follow [Install](Install).
+
 ## When a push to `main` cuts a release
 
 - A push that changes a file under `app/src/**` starts a version bump and a release.
