@@ -38,6 +38,8 @@ The gatekeeper skips a push when the commit message contains `[skip ci]`, `chore
 5. It commits the bump, tags the commit and pushes both.
 6. It publishes the release last. If the push fails, it deletes the draft.
 
+Then add a row for the new version to the [Version history](Version-History) page, with the version and the date. Nothing adds that row for you, so the list goes stale without it.
+
 ## Signature check
 
 A missing or wrong keystore secret does not stop the build. Gradle signs nothing, and the build stays green with an unsigned APK. The workflow therefore checks the signature before it tags anything:
