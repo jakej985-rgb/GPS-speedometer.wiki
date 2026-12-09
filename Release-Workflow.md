@@ -27,10 +27,21 @@ The gatekeeper skips a push when the commit message contains `[skip ci]`, `chore
 
 1. The gatekeeper runs the CI workflow: unit tests, lint, and both APK builds.
 2. The workflow bumps `version.properties` in the working tree only.
-3. It builds the signed release APK and the debug APK.
+3. It builds the signed release APK and the debug APK, then checks that both files exist and that the release APK carries the right signature (see below).
 4. It writes the release notes from the commit titles, then creates a draft release with both APKs.
 5. It commits the bump, tags the commit and pushes both.
 6. It publishes the release last. If the push fails, it deletes the draft.
+
+## Signature check
+
+A missing or wrong keystore secret does not stop the build. Gradle signs nothing, and the build stays green with an unsigned APK. The workflow therefore checks the signature before it tags anything:
+
+- It finds `apksigner` in `$ANDROID_HOME/build-tools`, the newest version.
+- It reads the certificate of `KEY_ALIAS` from the decoded `release.jks` with `keytool`.
+- It runs `apksigner verify --print-certs` on each release APK. An unsigned APK, or one whose signature does not verify, stops the run.
+- It compares the SHA-256 digest of the APK signer with the certificate of the alias. A different key stops the run, even when the signature itself is valid.
+
+The check runs before the draft release, the version commit and the tag. When it fails, no version number is used and no tag is created. CI runs the same `apksigner` check on every pull request, with a throwaway key.
 
 ## Release notes
 
