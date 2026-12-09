@@ -28,9 +28,21 @@ The gatekeeper skips a push when the commit message contains `[skip ci]`, `chore
 1. The gatekeeper runs the CI workflow: unit tests, lint, and both APK builds.
 2. The workflow bumps `version.properties` in the working tree only.
 3. It builds the signed release APK and the debug APK.
-4. It creates a draft release with both APKs.
+4. It writes the release notes from the commit titles, then creates a draft release with both APKs.
 5. It commits the bump, tags the commit and pushes both.
 6. It publishes the release last. If the push fails, it deletes the draft.
+
+## Release notes
+
+The workflow builds the notes of a release from the commit titles. One step, before the release is created, does this:
+
+- It takes the previous tag with `git describe --tags --abbrev=0 --match 'v[0-9]*'`.
+- It lists the commit titles from that tag to the pushed commit, newest first, up to 50.
+- It leaves out merge commits, because `Merge pull request #N ...` says nothing about the change. The commits that the pull request brought in are listed instead.
+- It leaves out `chore(release):` bump commits.
+- With no earlier tag it lists the last 20 commits. With no changes at all it writes one line that says so.
+
+The notes start with the version, the version code and the short commit hash, then a **Changes** list. Write a clear commit title: each one becomes a line that users read in the release.
 
 ## Branch deletion after a merge
 
