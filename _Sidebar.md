@@ -10,6 +10,7 @@
 - [Trips](Trips)
 - [Build it yourself](Build)
 - [Releases](Releases)
+- [Version history](Version-History)
 - [Release workflow](Release-Workflow)
 - [Branches and pull requests](Branches)
 - [Bad release runbook](Bad-Release-Runbook)
