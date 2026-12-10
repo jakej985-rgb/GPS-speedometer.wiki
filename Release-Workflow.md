@@ -59,12 +59,12 @@ The check runs before the draft release, the version commit and the tag. When it
 The workflow builds the notes of a release from the commit titles. One step, before the release is created, does this:
 
 - It takes the previous tag with `git describe --tags --abbrev=0 --match 'v[0-9]*'`.
-- It lists the commit titles from that tag to the pushed commit, newest first, up to 50.
+- It lists the commit titles from that tag to the pushed commit, newest first. It lists every one of them. An earlier limit of 50 made the notes and the empty-notes check read different commits, so a big release could pass the check and still drop older titles.
 - It leaves out merge commits, because `Merge pull request #N ...` says nothing about the change. The commits that the pull request brought in are listed instead.
 - It keeps a title with or without a type prefix. `fix(map): keep the marker on the road` and `Stop the marker drift` both show, so a real change never drops out of the notes just because its title has no prefix.
 - It drops the internal types: `ci`, `chore`, `docs`, `build`, `test`, `style` and `refactor`. Dependency bumps stay out too. So does internal work that wears another type, such as `feat(ci): ...`.
 - With no earlier tag it lists the last 20 commits.
-- If every title in the range is internal, the notes would name nothing a user gets. An automatic run stops before the draft release and the tag, prints the titles it saw, and asks for one more commit with a clear title. Two cases reach this point: app code changed, so the notes would hide the change; and the first release, which has no earlier tag, so the notes would be empty. A hand run does not stop: it lists every title, so the release can still go out. The line `- No user-visible changes in this release.` stays as a last fallback, for a range with no commits at all.
+- If every title in the range is internal, the notes would name nothing a user gets. An automatic run stops before the draft release and the tag, prints the titles it saw, and asks for one more commit with a clear title. Two cases reach this point: app code changed, so the notes would hide the change; and the first release, which has no earlier tag, so the notes would be empty. A hand run does not stop: it lists every title, so the release can still go out. The line `- No user-visible changes in this release.` stays as a last fallback, for a range with no commits at all. The check reads the same commits as the notes, so it never stops on a title that the notes would list.
 
 The notes start with the version, the version code and the short commit hash, then a **Changes** list. They end with two lines: the [Install](Install) link, and a link that opens a [bug report](https://github.com/jakej985-rgb/GPS-speedometer/issues/new?template=bug_report.yml). Write a clear commit title, because a user reads it: `feat(map): ...` reads better than a bare `Update map`.
 
