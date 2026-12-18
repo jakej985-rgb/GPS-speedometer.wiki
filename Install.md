@@ -25,6 +25,21 @@ Read [Releases](Releases) to learn when a release is made.
 
 Android may warn that the app comes from an unknown source. The release APK is signed with the project key, and the release workflow checks that signature. See [Release workflow](Release-Workflow).
 
+## Update from v1.9.2 or earlier
+
+Release v1.9.3 changed the app ID. The app ID is the name Android knows the app by on the phone. Release v1.9.2 and older use `com.example.gpsspeedometer`. Release v1.9.3 and newer use `io.github.jakej985.gpsspeedometer`.
+
+Android sees the two IDs as two separate apps. So the new release does not update the old app. It installs beside it, with the same name and icon.
+
+- Trips saved in the old app stay in the old app.
+- The new app starts with no trips. It cannot import trips from the old app. You can export them from the old app first, as GPX or CSV files. See [Trips](Trips).
+
+To install the new release and remove the old app:
+
+1. Install the new release file, as above.
+2. Open the new app and check that it works.
+3. Remove the old app. To tell the two apps apart, open **Android Settings > Apps > GPS Speedometer** and read the version on the app info page. Release v1.9.2 or lower is the old app.
+
 ## What to do first
 
 1. Allow location. The app asks for precise location on the first screen. Without it, the speed stays at zero. See [Permissions](Permissions).
