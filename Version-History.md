@@ -4,7 +4,8 @@ Each line is a published release. Newest first.
 
 | Version | Date |
 | --- | --- |
-| [v1.9.2](https://github.com/jakej985-rgb/GPS-speedometer/releases/tag/v1.9.2) (latest) | 9 Dec 2026 |
+| [v1.9.3](https://github.com/jakej985-rgb/GPS-speedometer/releases/tag/v1.9.3) (latest) | 18 Dec 2026 |
+| [v1.9.2](https://github.com/jakej985-rgb/GPS-speedometer/releases/tag/v1.9.2) | 9 Dec 2026 |
 | [v1.9.0](https://github.com/jakej985-rgb/GPS-speedometer/releases/tag/v1.9.0) | 25 Nov 2026 |
 | [v1.8.5](https://github.com/jakej985-rgb/GPS-speedometer/releases/tag/v1.8.5) | 16 Nov 2026 |
 | [v1.8.4](https://github.com/jakej985-rgb/GPS-speedometer/releases/tag/v1.8.4) | 10 Nov 2026 |
